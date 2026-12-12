@@ -1,4 +1,4 @@
-# Acme invoice agents
+# invoiceclerk
 
 [![CI](https://github.com/adamtpang/invoiceclerk/actions/workflows/ci.yml/badge.svg)](https://github.com/adamtpang/invoiceclerk/actions/workflows/ci.yml)
 
