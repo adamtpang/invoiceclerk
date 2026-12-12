@@ -309,7 +309,7 @@
       return '<li><span class="bl-main"><b>' + esc(invNumber(i.number)) + '</b><span>' + (i.vendor ? esc(i.vendor) : "Missing vendor") + '</span></span><span class="money">' + money(i.total_usd) + "</span></li>";
     }).join("");
     $("backlog-more").textContent = n > SHOW ? "and " + (n - SHOW) + " more" : "";
-    $("go-top").textContent = "Check all " + n + " bills";
+    $("go-top").textContent = "Triage a sample inbox now";
     $("job-limit").textContent = whole(p.approval_threshold_usd) + " limit";
     var invs = live.invoices, fm = {};
     invs.forEach(function (i) { var f = (i.format || "?").toUpperCase(); fm[f] = (fm[f] || 0) + 1; });
