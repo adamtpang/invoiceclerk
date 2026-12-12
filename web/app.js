@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var DATA = null, SRC = {}, MODE = "live", SET = "case", FILTER = "all", SELECTED = null, REPORT = "live", P = null;
-  var PILL = { APPROVED: ["approve", "Approved"], REJECTED: ["reject", "Rejected"], PENDING_HUMAN: ["review", "Held for a human"] };
+  var PILL = { APPROVED: ["approve", "Approved"], REJECTED: ["reject", "Rejected"], PENDING_HUMAN: ["review", "Held for a person"] };
   var BY = { hard_rules: "hard rules", hard_hold: "a hard hold rule", error: "the fail-closed error rule", payment_guard: "the payment guard", human: "a person", model_pin: "the model pin" };
   // Offline, the VP, critic and rejection review are fixed rules written from the agents' prompts: never call them agents.
   var BY_ENGINE = { vp: ["the VP agent (Grok)", "the VP rules stand-in"], "vp+critic": ["the VP and critic agents (Grok)", "the VP and critic rules stand-ins"],
@@ -302,7 +302,8 @@
   /* ---------- stage 1: overview ---------- */
   function renderOverview() {
     var live = DATA.runs.live, w = fmtWhen(live.recorded_at), p = DATA.policy;
-    $("honesty").innerHTML = "A replay of one recorded run on " + live.invoices.length + " sample bills (" + esc(live.model) + ", " + esc(w.full) + "). Nothing on this page calls a live model. The system runs locally: <a href='" + README + "'>quickstart</a>.";
+    $("honesty").innerHTML = "A replay of one recorded run on " + live.invoices.length + " sample bills (" + esc(w.date) + "). Nothing here calls a live model. The system itself runs locally: <a href='" + README + "'>how to run it</a>.";
+    $("decision-h").textContent = "Decisions on " + live.invoices.length + " sample bills";
     var tally = { APPROVED: 0, REJECTED: 0, PENDING_HUMAN: 0 };
     live.invoices.forEach(function (i) { if (tally[i.decision.status] != null) tally[i.decision.status]++; });
     $("tally-paid").textContent = tally.APPROVED; $("tally-rejected").textContent = tally.REJECTED; $("tally-held").textContent = tally.PENDING_HUMAN;

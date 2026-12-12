@@ -43,17 +43,20 @@
     <div class="hero">
       <div>
         <h1 id="ov-h">The AP desk that knows when to ask a person</h1>
-        <p class="lede">invoiceclerk reads messy vendor bills, checks them against hard rules, and pays, rejects or holds each one. Every decision comes with its reasons and its evidence.</p>
+        <p class="lede">It reads your vendor bills, checks each one, then pays it, rejects it or holds it for a person, with the reasons written down.</p>
+        <div class="decision">
+          <p class="decision-h" id="decision-h">Decisions in the recorded run</p>
+          <dl class="tally">
+            <div class="paid"><dd id="tally-paid">&nbsp;</dd><dt>paid</dt></div>
+            <div class="rejected"><dd id="tally-rejected">&nbsp;</dd><dt>rejected</dt></div>
+            <div class="held"><dd id="tally-held">&nbsp;</dd><dt>held for a person</dt></div>
+          </dl>
+        </div>
+        <p class="replay" id="honesty" role="note">This page replays recorded runs. Nothing here calls a live model. The system itself runs locally: <a href="https://github.com/adamtpang/invoiceclerk#run-it">how to run it</a>.</p>
         <div class="actions">
           <a class="btn primary" href="#demo">Review a bill</a>
           <a class="btn ghost" href="#inbox-h">Replay the run</a>
         </div>
-        <dl class="tally">
-          <div><dd id="tally-paid">&nbsp;</dd><dt>paid</dt></div>
-          <div><dd id="tally-rejected">&nbsp;</dd><dt>rejected</dt></div>
-          <div><dd id="tally-held">&nbsp;</dd><dt>held for a person</dt></div>
-        </dl>
-        <p class="replay" id="honesty" role="note">Loading run data...</p>
       </div>
       <!-- A real bill from the recorded live run (web/data/demo.json, INV-1001) and its recorded decision. -->
       <figure class="desk" aria-label="A real bill from the run, held for a person">
@@ -87,7 +90,7 @@
       </figure>
     </div>
 
-    <h2 id="inbox-h" style="margin-bottom:20px">The inbox and the pipeline</h2>
+    <h2 id="inbox-h">The inbox and how it works</h2>
     <div class="ov-grid">
       <div class="card">
         <h2 class="card-h">The job</h2>
@@ -104,21 +107,29 @@
         <ul class="tiles" id="tiles" aria-label="Invoice files. Select one to see the original."></ul>
       </div>
       <div class="card">
-        <h2 class="card-h">Pipeline</h2>
-        <ol class="pipe">
-          <li><b>Ingest</b><span>Parser reads it, Grok cross-checks</span></li>
-          <li><b>Validate</b><span>Stock, math, duplicates</span></li>
-          <li><b>Risk</b><span>Fraud score, tool checks</span></li>
-          <li><b>VP</b><span>Approve, hold or reject</span></li>
-          <li><b>Critic</b><span>Challenges risky approvals</span></li>
-          <li><b>Rejection review</b><span>Can only escalate a rejection to a person</span></li>
-          <li><b>Memo</b><span>Grok explains every decision</span></li>
-          <li><b>Outcome</b><span>Pay, reject or hold</span></li>
+        <h2 class="card-h">How it works</h2>
+        <ol class="pipe pipe3">
+          <li><b>Read</b><span>Opens each bill, whatever the file type</span></li>
+          <li><b>Check</b><span>Stock, math, duplicates and signs of fraud</span></li>
+          <li><b>Decide</b><span>Pay, reject, or hold the risky ones for a person</span></li>
         </ol>
+        <details class="more steps">
+          <summary>All 8 steps</summary>
+          <ol class="pipe">
+            <li><b>Ingest</b><span>Parser reads it, Grok cross-checks</span></li>
+            <li><b>Validate</b><span>Stock, math, duplicates</span></li>
+            <li><b>Risk</b><span>Fraud score, tool checks</span></li>
+            <li><b>VP</b><span>Approve, hold or reject</span></li>
+            <li><b>Critic</b><span>Challenges risky approvals</span></li>
+            <li><b>Rejection review</b><span>Can only escalate a rejection to a person</span></li>
+            <li><b>Memo</b><span>Grok explains every decision</span></li>
+            <li><b>Outcome</b><span>Pay, reject or hold</span></li>
+          </ol>
+        </details>
         <div class="statuses">
           <span class="pill approve" title="Checks passed and the VP approved, so it was paid">Approved</span>
           <span class="pill reject" title="A hard rule failed or the VP rejected it. Not paid">Rejected</span>
-          <span class="pill review" title="Waits in the review queue for a person">Held for a human</span>
+          <span class="pill review" title="Waits in the review queue for a person">Held for a person</span>
         </div>
       </div>
     </div>
