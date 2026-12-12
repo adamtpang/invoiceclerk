@@ -303,10 +303,13 @@
   function renderOverview() {
     var live = DATA.runs.live, w = fmtWhen(live.recorded_at), p = DATA.policy;
     $("honesty").innerHTML = "A replay of one recorded run on " + live.invoices.length + " sample bills (" + esc(w.date) + "). Nothing here calls a live model. The system itself runs locally: <a href='" + README + "'>how to run it</a>.";
-    $("decision-h").textContent = "Decisions on " + live.invoices.length + " sample bills";
-    var tally = { APPROVED: 0, REJECTED: 0, PENDING_HUMAN: 0 };
-    live.invoices.forEach(function (i) { if (tally[i.decision.status] != null) tally[i.decision.status]++; });
-    $("tally-paid").textContent = tally.APPROVED; $("tally-rejected").textContent = tally.REJECTED; $("tally-held").textContent = tally.PENDING_HUMAN;
+    var SHOW = 5, n = live.invoices.length;
+    $("backlog-h").textContent = n + " sample bills waiting";
+    $("backlog").innerHTML = live.invoices.slice(0, SHOW).map(function (i) {
+      return '<li><span class="bl-main"><b>' + esc(invNumber(i.number)) + '</b><span>' + (i.vendor ? esc(i.vendor) : "Missing vendor") + '</span></span><span class="money">' + money(i.total_usd) + "</span></li>";
+    }).join("");
+    $("backlog-more").textContent = n > SHOW ? "and " + (n - SHOW) + " more" : "";
+    $("go-top").textContent = "Check all " + n + " bills";
     $("job-limit").textContent = whole(p.approval_threshold_usd) + " limit";
     var invs = live.invoices, fm = {};
     invs.forEach(function (i) { var f = (i.format || "?").toUpperCase(); fm[f] = (fm[f] || 0) + 1; });
@@ -316,6 +319,7 @@
     var plan = schedule(live);
     $("go-note").textContent = "About " + fmtDur(Math.round(plan.total / 1000) * 1000) + " at 1x. The real run took " + fmtDur(live.duration_ms) + ".";
     $("go").disabled = false;
+    $("go-top").disabled = false;
   }
 
   /* ---------- stage 2: playback ---------- */
@@ -586,7 +590,7 @@
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t.closest("#go")) { startRun("live"); return; }
+    if (t.closest("#go, #go-top")) { startRun("live"); return; }
     if (t.closest("#go-offline")) { startRun("offline"); return; }
     if (t.closest("#replay")) { startRun(REPORT); return; }
     if (t.closest("#pause")) { if (P && !P.finished) { P.playing = !P.playing; P.last = performance.now(); setPauseLabel(); updateBar(); if (P.playing) closeInspector(); } return; }
