@@ -1,4 +1,4 @@
-# Acme invoice agents
+# invoiceclerk
 
 [![CI](https://github.com/adamtpang/invoiceclerk/actions/workflows/ci.yml/badge.svg)](https://github.com/adamtpang/invoiceclerk/actions/workflows/ci.yml)
 
@@ -52,6 +52,8 @@ make check                                                     # ruff, mypy and 
 | Offline, rules stand-ins | 5 invoices, $23,190.00 | 12 | 3 |
 | Live demo run, grok-4.7 | 4 invoices, $16,705.00 | 12 | 4 |
 | Live eval run, grok-4.7 | 4 invoices, $17,250.00 | 12 | 4 |
+
+The site at https://invoiceclerk.vercel.app replays the live demo run, so it shows 4 paid, 12 rejected and 4 held.
 
 - 1004 is replaced by its revision R1, which is paid. 1004 passes validation (an info flag) and is REJECTED with
   reason SUPERSEDED_BY_REVISION, decided by `supersession`, not by a blocking flag (decision 24).
